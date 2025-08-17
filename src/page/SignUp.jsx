@@ -82,10 +82,10 @@ const SignUp = () => {
 
         <div className="text-center">
           <h2 className="text-3xl font-bold text-[#545F71] mb-2">
-            Create an account
+            회원가입
           </h2>
           <p className="text-[#545F71]">
-            Enter your account details below or log in
+            아래에 계정 정보를 입력하세요
           </p>
         </div>
 

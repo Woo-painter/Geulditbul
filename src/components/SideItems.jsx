@@ -5,7 +5,7 @@ import {
   toggleSynonym,
   toggleReference,
 } from "../redux/onoff";
-import { fetchPosts } from "../redux/post";
+import { fetchPosts, setSelectedPost } from "../redux/post";
 import { useEffect } from "react";
 import TextItem from "./TextItem";
 import NewPostInput from "./NewPostInput";
@@ -14,12 +14,19 @@ import { useState } from "react";
 export default function SideItems() {
   const onoff = useSelector((state) => state.onoff.value);
   const posts = useSelector((state) => state.posts.items);
+  const selectedId = useSelector((state) => state.posts.selectedPost) ?? -1;
   const loading = useSelector((state) => state.posts.loading);
-  const [selectedId, setSelectedId] = useState(null);
+  console.log(selectedId);
+  // const [selectedId, setSelectedId] = useState(null);
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(fetchPosts());
   }, [dispatch]);
+
+  const handleSelect = (postId) => {
+    console.log(postId);
+    dispatch(setSelectedPost(postId));
+  };
   return (
     <div className="flex flex-col py-1">
       <div className="text-[9px] px-3">서비스</div>
@@ -62,9 +69,9 @@ export default function SideItems() {
                 <TextItem
                   image="text.png"
                   text={post.title}
-                  on={selectedId === post.post_id}
+                  on={selectedId.post_id === post.post_id}
                   id={post.post_id}
-                  onClick={() => setSelectedId(post.post_id)}
+                  onClick={() => handleSelect(post.post_id)}
                 />
               </li>
             ))

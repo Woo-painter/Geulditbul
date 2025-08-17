@@ -93,7 +93,7 @@ export default function Tiptap() {
   useEffect(() => {
     if (selectedPost && editor) {
       editor.commands.setContent(selectedPost.content);
-      setTitle(selectedPost.title);
+      setTitle(selectedPost.title ?? "");
     }
     const handleKeyDown = (event) => {
       if ([".", "?", "!"].includes(event.key)) {
